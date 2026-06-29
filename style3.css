@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #b8bdc7;
+  color: #333333;
+  line-height: 1.6;
+}
+
+h2 {
+  text-align: center;
+  font-family: "Georgia", serif;
+  font-size: 2rem;
+  color: #1d3557;
+  margin: 40px 0 20px 0;
+}
+
+.cities-grid-container {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  height: 380px;
+  gap: 15px;
+  margin: 0 auto 50px auto;
+  padding: 10px;
+}
+
+.city-card {
+  position: relative;
+  flex: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 25px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.city-card.london {
+  background-image: url("london.jpg");
+}
+
+.city-card.paris {
+  background-image: url("paris.jpg");
+}
+
+.city-card.tokyo {
+  background-image: url("tokyo.jpg");
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 20%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.card-text {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.card-text h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.card-text p {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  max-height: 0;
+  transition:
+    opacity 0.4s ease,
+    max-height 0.6s ease;
+}
+
+.city-card:hover {
+  flex: 2.2;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.city-card:hover .card-text p {
+  opacity: 1;
+  max-height: 150px;
+  margin-top: 8px;
+}
+
+header {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  background-image: url("paris.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #ffffff;
+}
+
+.header-content h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+section {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto 50px auto;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+nav {
+  flex: 1;
+  min-width: 280px;
+}
+
+nav ul {
+  list-style-type: none;
+}
+
+nav ul li {
+  margin-bottom: 12px;
+}
+
+nav ul li a {
+  display: block;
+  padding: 14px 18px;
+  color: #2b2d42;
+  background-color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-left: 4px solid #1d3557;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #ffffff;
+  background-color: #1d3557;
+  border-left-color: #e63946;
+  transform: translateX(8px);
+  box-shadow: 0 6px 15px rgba(29, 53, 87, 0.2);
+}
+
+article {
+  flex: 2.5;
+  min-width: 320px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+}
+
+article:hover {
+  transform: translateY(-4px);
+}
+
+article h1 {
+  font-size: 2rem;
+  color: #1d3557;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+article h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 40px;
+  height: 4px;
+  background-color: #000000;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+article:hover h1::after {
+  width: 100%;
+}
+
+article p:nth-of-type(1) {
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+article p:nth-of-type(2) {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-left: 4px solid #1d3557;
+  border-radius: 4px;
+  line-height: 1.7;
+}
+
+footer {
+  background-color: #111111;
+  padding: 40px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+footer p {
+  color: #666666;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.instagram-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  color: #ffffff;
+  background: #222222;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 50px;
+  border: 1px solid #333333;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ig-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s ease;
+}
+
+/* Hover effect Instagram */
+.instagram-btn:hover {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  border-color: transparent;
+  transform: scale(1.06);
+  box-shadow: 0 10px 20px rgba(220, 39, 67, 0.35);
+}
+
+.instagram-btn:hover .ig-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .cities-grid-container {
+    flex-direction: column;
+    height: auto;
+  }
+  .city-card {
+    height: 200px;
+  }
+  section {
+    flex-direction: column;
+  }
+}
